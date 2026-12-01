@@ -4,3 +4,9 @@ minimumReleaseAgeStrict: true
 allowBuilds:
   esbuild: true
   workerd: true
+# GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4 (development scope): eslint and typescript-estree still select minimatch 10.
+# 11.0.9 was released 2026-11-16 (over 2 weeks old). Lift this override when both resolve a patched minimatch on their own.
+overrides:
+  'minimatch@<11.0.9': '11.0.9'
+  # GHSA-37g9-w4hg-h9qr (high, development scope, via wrangler and miniflare): fixed in 8.23.0, released 2026-11-12 (over 2 weeks old).
+  'ws@<8.23.0': '8.23.0'
