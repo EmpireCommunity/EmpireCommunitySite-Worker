@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Dependabot and the dev audit (PEND-FIX, B-DEP; Guindaste): `dependabot.yml` ignores `typescript` from 7 up (typescript-eslint does not support it) and `@types/node` from 25 up (the line follows Node 24, D-10); this retires PR 7. `pnpm-workspace.yaml` pins `minimatch` to 11.0.9 (published 2026-11-16; the medium alert, development scope) and `ws` to 8.23.0 (published 2026-11-12; GHSA-37g9-w4hg-h9qr, high, development scope, through wrangler and miniflare). The critical `cross-spawn` advisory (Windows batch files only; fixed in 7.1.0, published 2026-11-28) waits for the 2-week rule: on or after 2026-12-12. No runtime code changes. The npm `cooldown` is 14 days now (was 3), so Dependabot proposes only versions published at least two weeks ago; security updates are not delayed by it.
+
 - Backlog B-WK1b and B-WK1c: `checkFreshness` answers `stale` for a run time that is not finite; tests cover the Cron
   entrypoint through the real wiring and the 100 and 599 status edges; coverage runs with every test run and has a floor.
 

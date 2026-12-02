@@ -4,9 +4,17 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Version updates wait 14 days after publication (the 2-week rule of PEND-FIX); security updates ignore the cooldown.
     cooldown:
-      default-days: 3
+      default-days: 14
     open-pull-requests-limit: 5
+    # typescript-eslint does not support TypeScript 7, and the type definitions follow the Node 24 line the other repos run (D-10);
+    # lift these when the toolchain moves (PEND-FIX, B-DEP).
+    ignore:
+      - dependency-name: typescript
+        versions: [">=7.0.0"]
+      - dependency-name: "@types/node"
+        versions: [">=25.0.0"]
     groups:
       development-tools:
         patterns: ["*"]
