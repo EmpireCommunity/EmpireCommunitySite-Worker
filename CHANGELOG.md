@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- vite 8.3.6 to 8.3.7 (RECUR-IMG; Guindaste; High: supply chain, development scope only): GHSA-p4f5-76q4-ffq7. A transitive dependency of vitest, moved with an override in `pnpm-workspace.yaml`; the Worker bundle is byte-identical.
 - README (SITE-4; Regente; docs only): the bootstrap warning is gone, since the Worker is live; every merge still needs the owner's OK because it deploys.
 - cross-spawn 7.1.2 and minimatch 11.0.10 (CLOSE-OUT-DEP; Guindaste; High: supply chain, development scope only): both are transitive dependencies of the lint tooling; `pnpm-workspace.yaml` overrides cross-spawn to 7.1.2 and moves the minimatch override to 11.0.10. The 3-day `minimumReleaseAge` gate is unchanged.
 - Dependabot and the dev audit (PEND-FIX, B-DEP; Guindaste): `dependabot.yml` ignores `typescript` from 7 up (typescript-eslint does not support it) and `@types/node` from 25 up (the line follows Node 24, D-10); this retires PR 7. `pnpm-workspace.yaml` pins `ws` to 8.23.0 (published 2026-11-12; GHSA-37g9-w4hg-h9qr, high, development scope, through wrangler and miniflare). No runtime code changes. The npm `cooldown` is 14 days now (was 3), so Dependabot proposes only versions published at least two weeks ago; security updates are not delayed by it.
